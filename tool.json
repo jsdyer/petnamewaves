@@ -1,16 +1,26 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "petnamewaves",
+  "title": "Pet Name Waves",
+  "description": "Look up a pet name in Toronto’s licence records. See when it peaked, compare cats with dogs and explore the favourites each year.",
+  "category": "explorers",
+  "tags": [
+    "Toronto",
+    "pets",
+    "dogs",
+    "cats",
+    "names",
+    "licences",
+    "rankings",
+    "Ontario"
+  ],
+  "icon": "chart-no-axes-combined",
+  "url": "/petnamewaves/",
+  "source": "https://github.com/jsdyer/petnamewaves",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "City of Toronto Animal Services publishes historical name counts and annual rankings for licensed dogs and cats.",
+    "cadence": "Monthly"
   }
 }

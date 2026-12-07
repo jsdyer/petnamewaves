@@ -1,21 +1,32 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const read = (name) =>
+  JSON.parse(
+    readFileSync(new URL("../web/data/" + name + ".json", import.meta.url)),
+  );
+import { historyFor, peak, namesOf, width } from "../web/model.mjs";
+test("coverage, sources and counts", () => {
+  const data = read("names");
+  assert.equal(
+    Object.values(data).reduce((n, g) => n + g.rows.length, 0),
+    read("status").count,
+  );
+  assert.equal(historyFor(data, ["2012"], " Max ", "cat")[0].count, 198);
+  for (const g of Object.values(data)) {
+    assert.ok(g.url.startsWith("https://"));
+    assert.ok(g.rows.every(([n, c, r]) => n && c > 0 && r > 0));
+  }
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
+test("new spellings and missing years stay distinct", () => {
+  const rows = historyFor(
+    { "2030-dog": { rows: [["A NEW NAME", 8, 2]] } },
+    ["2029", "2030"],
+    "A new name",
+    "dog",
+  );
+  assert.equal(rows[0].count, null);
+  assert.equal(peak(rows).count, 8);
+  assert.equal(width(rows[1], "rank", 200), 199);
+  assert.deepEqual(namesOf([" New ", "new"]), ["NEW"]);
 });
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });

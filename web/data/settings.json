@@ -1,0 +1,7 @@
+{
+  "example": "Luna",
+  "suggestions": ["Luna","Charlie","Bella","Milo","Max","Oreo"],
+  "historicalLimit": 200,
+  "exclude": ["NO NAME","NO NAME LISTED","UNKNOWN","UNNAMED","N/A","NONE","NO NAME GIVEN"],
+  "dataset": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_show?id=licensed-dog-and-cat-names"
+}
