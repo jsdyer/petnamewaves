@@ -29,3 +29,20 @@ export function width(row, mode, lastRank) {
       ? lastRank + 1 - row.rank
       : row.count;
 }
+
+// Offer both national series when available. Never infer sex from a spelling.
+export function babyListings(name, data, year) {
+  if (!data || !Object.hasOwn(data, name)) return [];
+  return ["F", "M"].flatMap((sex) => {
+    const rows = data[name]?.["canada/" + sex];
+    if (!Array.isArray(rows)) return [];
+    const usable = rows.filter((r) => Array.isArray(r) &&
+      Number.isInteger(r[0]) && r[0] >= 1991 && r[0] <= 9999 &&
+      Number.isSafeInteger(r[1]) && r[1] > 0);
+    if (!usable.length || new Set(usable.map(([y]) => y)).size !== usable.length) return [];
+    const [date, count] = usable.find(([y]) => y === Number(year)) ||
+      usable.reduce((a, b) => a[0] > b[0] ? a : b);
+    const query = new URLSearchParams({name, area:"canada", sex, year:date});
+    return [{label: sex === "F" ? "Female" : "Male", date, count, url: "/namewaves/?" + query}];
+  });
+}

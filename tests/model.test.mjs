@@ -30,3 +30,14 @@ test("new spellings and missing years stay distinct", () => {
   assert.equal(width(rows[1], "rank", 200), 199);
   assert.deepEqual(namesOf([" New ", "new"]), ["NEW"]);
 });
+
+import { babyListings } from "../web/model.mjs";
+test("only exact, released birth counts with separate series and explicit years", () => {
+  const data = { MAX: { "canada/M": [[2022,100],[2023,90]], "canada/F": [[2022,null],[2023,6]] } };
+  const hits = babyListings("MAX",data,2022);
+  assert.equal(hits[0].date,2023);
+  assert.equal(hits[1].url,"/namewaves/?name=MAX&area=canada&sex=M&year=2022");
+  assert.deepEqual(babyListings("MA",data,2022),[]);
+  assert.deepEqual(babyListings("MÁX",data,2022),[]);
+  assert.deepEqual(babyListings("MAX",null,2022),[]);
+});

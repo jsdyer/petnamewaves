@@ -13,7 +13,7 @@ import {
   meter,
   download,
 } from "./common.mjs";
-import { norm, title, namesOf, historyFor, peak, width } from "./model.mjs";
+import { babyListings, norm, title, namesOf, historyFor, peak, width } from "./model.mjs";
 async function main() {
   const [data, cfg, status] = await Promise.all(
     ["names", "settings", "status"].map(read),
@@ -45,6 +45,50 @@ async function main() {
   );
   $("surprise").onclick = () =>
     pick(names[Math.floor(Math.random() * names.length)]);
+  const buckets = new Map();
+  let revision = 0, timer;
+  async function birthSeries(name) {
+    // Use the same two-digit file partition as Name Waves. Only fetch for
+    // published pet names, and never send the contents of the search fields.
+    const bytes = new TextEncoder().encode(name);
+    const hash = await crypto.subtle.digest("SHA-1", bytes);
+    const part = new Uint8Array(hash)[0].toString(16).padStart(2, "0");
+    if (!buckets.has(part)) {
+      const request = fetch("/namewaves/data/names/" + part + ".json",
+        {credentials:"omit", referrerPolicy:"no-referrer"})
+        .then(r => r.ok ? r.json() : null)
+        .catch(() => null);
+      buckets.set(part, request);
+    }
+    return buckets.get(part);
+  }
+  function compareBirths(selected, year) {
+    const panel = $("baby-names"), current = ++revision;
+    clearTimeout(timer);
+    panel.hidden = true;
+    panel.replaceChildren();
+    const listed = selected.filter(name => names.includes(name));
+    if (!listed.length || !globalThis.crypto?.subtle) return;
+    timer = setTimeout(async () => {
+      const choices = await Promise.all(listed.map(async name => {
+        try { return babyListings(name, await birthSeries(name), year); }
+        catch { return []; }
+      }));
+      if (current !== revision || !choices.some(rows => rows.length)) return;
+      panel.append(el("strong", "Canadian baby names"));
+      choices.forEach((rows, i) => {
+        if (!rows.length) return;
+        const line = el("p", title(listed[i]) + " · ");
+        for (const {label, date, count, url} of rows) {
+          const a = link(label + " · " + date + " · " + num(count) + " births →", url);
+          a.referrerPolicy = "no-referrer";
+          line.append(a);
+        }
+        panel.append(line);
+      });
+      panel.hidden = false;
+    }, 200);
+  }
   let series = [];
   function draw() {
     const selected = namesOf([$("name").value, $("other").value]),
@@ -131,6 +175,7 @@ async function main() {
       }),
     );
     const year = $("year").value;
+    compareBirths(selected, year);
     $("edition").textContent =
       year +
       " · " +

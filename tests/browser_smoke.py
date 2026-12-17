@@ -36,7 +36,7 @@ if __name__=='__main__':
     threading.Thread(target=server.serve_forever,daemon=True).start()
     with sync_playwright() as p:
         proxy={'server':os.environ['HTTPS_PROXY']} if live and 'HTTPS_PROXY' in os.environ else None
-        browser=p.chromium.launch(proxy=proxy)
+        browser=p.chromium.launch(proxy=proxy,executable_path=os.environ.get("CHROME_BIN"))
         for width in (1280,320):
             page=browser.new_page(viewport=dict(width=width,height=880),ignore_https_errors=bool(live and proxy))
             exercise(page,live or f'http://127.0.0.1:{server.server_port}/')

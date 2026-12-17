@@ -142,3 +142,12 @@ h1 {
     display: grid;
   }
 }
+#baby-names {
+  background: var(--track);
+  border-radius: var(--rad);
+  padding: .7rem .9rem;
+  margin: .8rem 0;
+  overflow-wrap: anywhere;
+}
+#baby-names p { margin: .3rem 0 0 }
+#baby-names a { display:inline-block; padding:.35rem .65rem .35rem 0; font-weight:600 }

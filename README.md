@@ -6,7 +6,10 @@ Look up a pet name in Toronto’s licence records. See when it peaked, compare c
 
 <!-- coolcode:guide -->
 Try Luna beside Charlie and select a year to see Toronto’s favourite cat and dog names. Earlier rankings include ties. A blank means the spelling is absent from the displayed list. The current year can change.
+Choose 2020 and follow Luna into Canada’s baby name history. A link shows the year and birth series it opens. If that year has no published count, the latest available year is labelled.
 <!-- /coolcode:guide -->
+
+For each published pet spelling the app reads the matching Name Waves data file from CoolCode using its existing two-digit SHA-1 file partition. The browser checks the exact spelling locally, then offers the available national series separately. The link carries only that published name, Canada, the chosen sex at birth and year. The comparison field and settings stay behind. Without the supporting file, the licence chart remains independent.
 
 ## Sources and interpretation
 
