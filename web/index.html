@@ -7,16 +7,34 @@
 <script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}
 </head><body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to content</a>
-<header><a href="https://coolcode.ca/"><img src="./mark.svg" width="33" height="33" alt="">CoolCode.ca</a><nav><a href="#sources">Sources &amp; method</a> &nbsp; <a href="{{SOURCE_URL}}">GitHub ↗</a></nav></header>
-<main id="main"><div class="intro"><div class="kicker">Toronto &nbsp; / &nbsp; Animal Services licence records</div><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
+<header><a href="https://coolcode.ca/"><img src="./mark.svg" width="33" height="33" alt="">CoolCode.ca</a><nav><a href="#sources">Sources &amp; method</a> &nbsp; <a href="{{SOURCE_URL}}">GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10 10 2M3 2h7v7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a></nav></header>
+<main id="main"><div class="intro">
+<div class="copy"><div class="kicker">Toronto pet licences</div>
+<h1>{{TITLE}}</h1>
+<p>More cats or dogs named Luna? Compare Toronto’s favourites by year.</p>
+{{COMMITMENTS}}</div>
+<img class="portraits" src="./companions.svg" width="480" height="254" alt="">
+</div>
 <p id="loading" role="status">Loading the collection…</p><noscript>Enable JavaScript for the interactive controls. The sources and worked example are below.</noscript>
-<div id="work" hidden><div class="controls"><label>Pet name<input id="name" type="search" list="names" maxlength="70" autocomplete="off"></label><label>Compare another name (optional)<input id="other" type="search" list="names" maxlength="70" autocomplete="off" placeholder="Try Charlie"></label><datalist id="names"></datalist><button id="surprise">Surprise me</button></div>
+<div id="work" hidden><div class="controls"><label>Pet name<input id="name" type="search" list="names" maxlength="70" autocomplete="off"></label><label>Compare (optional)<input id="other" type="search" list="names" maxlength="70" autocomplete="off" placeholder="Try Charlie"></label><datalist id="names"></datalist><button id="surprise">Surprise me</button></div>
 <div class="row" id="suggestions"></div>
+<p class="sub" id="lookups">For listed names we also check CoolCode’s Canadian baby name files. Your search text stays in this tab.</p>
 <div class="split gap"><section class="panel"><div class="row"><h2 class="grow" id="heading"></h2><label>Show<select id="mode"><option value="count">Licence counts</option><option value="rank">Name ranks</option></select></label></div>
 <div id="peaks" aria-live="polite"></div><div class="row legend"><b class="cat">● Cats</b><b class="dog">● Dogs</b></div><p id="scale" class="sub"></p>
 <div id="baby-names" hidden></div><div id="chart"></div><p class="sub gap">Select a year for the two lists. A dash means the spelling is absent from that list. Some names fall below the cutoff.</p></section>
 <section class="panel board"><div class="controls"><label>Toronto favourites in<select id="year"></select></label><label>Show per list<select id="limit"><option>10</option><option>25</option><option>50</option><option value="99999">All entries</option></select></label></div>
-<p id="edition"></p><div class="boards"><div id="cats"></div><div id="dogs"></div></div><p id="updated" class="sub gap"></p></section></div>
+<p id="edition" class="sub"></p>
+<div class="overlap">
+<strong id="overlap-note" aria-live="polite"></strong>
+<button id="together" aria-controls="matching separate" aria-pressed="false">See shared names</button>
+</div>
+<div id="matching" hidden>
+<div class="row"><label class="grow">Order shared names by<select id="order"><option value="cat">Cat rank</option><option value="dog">Dog rank</option></select></label>
+<div id="files"></div></div>
+<p class="sub gap">Each column shows licences and rank in the full list for that species. Choose a name to see its history.</p>
+<table aria-labelledby="overlap-note"><thead><tr><th scope="col">Name</th><th scope="col" class="cat">Cats</th><th scope="col" class="dog">Dogs</th></tr></thead><tbody id="shared-rows"></tbody></table>
+</div>
+<div id="separate" class="boards"><div id="cats"></div><div id="dogs"></div></div><p id="updated" class="sub gap"></p></section></div>
 <button id="csv" class="gap">Download this comparison (CSV)</button>
 <div class="actions"><button id="share">Copy link to this view</button><button id="print">Print</button><span id="shared" role="status"></span></div></div>
 <!-- common-use-links -->

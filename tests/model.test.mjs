@@ -5,7 +5,7 @@ const read = (name) =>
   JSON.parse(
     readFileSync(new URL("../web/data/" + name + ".json", import.meta.url)),
   );
-import { historyFor, peak, namesOf, width } from "../web/model.mjs";
+import { sharedNames, historyFor, peak, namesOf, width } from "../web/model.mjs";
 test("coverage, sources and counts", () => {
   const data = read("names");
   assert.equal(
@@ -40,4 +40,14 @@ test("only exact, released birth counts with separate series and explicit years"
   assert.deepEqual(babyListings("MA",data,2022),[]);
   assert.deepEqual(babyListings("MÁX",data,2022),[]);
   assert.deepEqual(babyListings("MAX",null,2022),[]);
+});
+
+test("common names keep each original rank, including ties and gaps", () => {
+  const cats = [["SAM", 9, 1], ["MAX", 6, 2], ["BO", 6, 2], ["KIKI", 3, 4]];
+  const dogs = [["KIKI", 12, 1], ["SAMMY", 11, 2], ["BO", 8, 3], ["MAX", 6, 4]];
+  const pairs = sharedNames(cats, dogs);
+  assert.deepEqual(pairs.map(({name}) => name), ["MAX", "BO", "KIKI"]);
+  assert.deepEqual(pairs[0], {name:"MAX", cat:{count:6, rank:2}, dog:{count:6, rank:4}});
+  assert.deepEqual(sharedNames(cats, dogs, "dog").map(({name}) => name), ["KIKI", "BO", "MAX"]);
+  assert.deepEqual(sharedNames(cats, []), []);
 });

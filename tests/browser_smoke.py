@@ -18,6 +18,10 @@ def exercise(page,url):
     page.select_option('#mode','rank')
     page.select_option('#year','2012')
     assert '198' in page.inner_text('#cats')
+    page.click('#together')
+    assert '198' in page.locator('#shared-rows tr').first.inner_text()
+    page.select_option('#order','dog')
+    assert 'Charlie' in page.locator('#shared-rows tr').first.inner_text()
     page.fill('#name','No such name xyz')
     assert 'outside' in page.inner_text('#peaks')
     page.fill('#name','Charlie')
@@ -29,6 +33,7 @@ def exercise(page,url):
     page.reload(wait_until='domcontentloaded',timeout=90000)
     page.locator('#work').wait_for(timeout=45000)
     assert page.inner_text("#heading")==before
+    assert page.is_visible("#matching") and page.input_value("#order")=="dog"
     assert not errors,errors
 if __name__=='__main__':
     live=os.environ.get('LIVE_URL')

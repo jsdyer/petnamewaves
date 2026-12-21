@@ -46,3 +46,15 @@ export function babyListings(name, data, year) {
     return [{label: sex === "F" ? "Female" : "Male", date, count, url: "/namewaves/?" + query}];
   });
 }
+
+// Match the full annual lists before limiting the display. Preserve the rank
+// from each source, including historical ties and the city's later ordering.
+export function sharedNames(cats, dogs, order = "cat") {
+  const others = new Map(dogs.map(([name, count, rank]) => [name, {count, rank}]));
+  const pairs = [];
+  for (const [name, count, rank] of cats) {
+    if (others.has(name))
+      pairs.push({name, cat: {count, rank}, dog: others.get(name)});
+  }
+  return pairs.sort((a, b) => a[order].rank - b[order].rank);
+}

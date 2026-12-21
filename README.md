@@ -9,6 +9,8 @@ Try Luna beside Charlie and select a year to see Toronto’s favourite cat and d
 Choose 2020 and follow Luna into Canada’s baby name history. A link shows the year and birth series it opens. If that year has no published count, the latest available year is labelled.
 <!-- /coolcode:guide -->
 
+Choose **Max vs Luna** to compare the two histories. **Year lists** jumps to a particular year. **See shared names** matches spellings across the two full lists for that year before applying the display limit. Sort by either species and select a name to see its history. Each rank belongs to its original list. Copying a link preserves this view and sort order. The CSV still exports the selected names across years.
+
 For each published pet spelling the app reads the matching Name Waves data file from CoolCode using its existing two-digit SHA-1 file partition. The browser checks the exact spelling locally, then offers the available national series separately. The link carries only that published name, Canada, the chosen sex at birth and year. The comparison field and settings stay behind. Without the supporting file, the licence chart remains independent.
 
 ## Sources and interpretation

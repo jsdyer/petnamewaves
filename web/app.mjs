@@ -13,7 +13,7 @@ import {
   meter,
   download,
 } from "./common.mjs";
-import { babyListings, norm, title, namesOf, historyFor, peak, width } from "./model.mjs";
+import { babyListings, sharedNames, title, namesOf, historyFor, peak, width } from "./model.mjs";
 async function main() {
   const [data, cfg, status] = await Promise.all(
     ["names", "settings", "status"].map(read),
@@ -33,15 +33,25 @@ async function main() {
   if ([...$("limit").options].some((o) => o.value === params.get("limit")))
     $("limit").value = params.get("limit");
   if (params.get("mode") === "rank") $("mode").value = "rank";
+  let together = params.get("lists") === "both";
+  if (params.get("order") === "dog") $("order").value = "dog";
   options($("year"), years.slice().reverse(), params.get("year"));
   $("names").replaceChildren(...names.map((n) => new Option("", title(n))));
   function pick(n) {
     $("name").value = title(n);
     draw();
   }
+  function showYear() {
+    $("year").focus({preventScroll: true});
+    $("year").scrollIntoView({block: "center"});
+  }
   $("suggestions").replaceChildren(
-    el("span", "Try"),
+    button("Max vs Luna", () => {
+      $("other").value = "Luna";
+      pick("Max");
+    }, "pair"),
     ...cfg.suggestions.map((n) => button(n, () => pick(n))),
+    button("Year lists", showYear, "go"),
   );
   $("surprise").onclick = () =>
     pick(names[Math.floor(Math.random() * names.length)]);
@@ -89,6 +99,31 @@ async function main() {
       panel.hidden = false;
     }, 200);
   }
+  function choose(name) {
+    pick(name);
+    $("name").focus();
+  }
+  function renderShared(year, selected) {
+    const cats = data[year + "-cat"], dogs = data[year + "-dog"];
+    const pairs = sharedNames(cats.rows, dogs.rows, $("order").value);
+    $("overlap-note").textContent = num(pairs.length) + " names on both " + year + " lists";
+    $("together").textContent = together ? "See separate lists" : "See shared names";
+    $("together").setAttribute("aria-pressed", String(together));
+    $("separate").hidden = together;
+    $("matching").hidden = !together;
+    if (!together) return;
+    $("files").replaceChildren(link("Cat source", cats.url), link("Dog source", dogs.url));
+    const cell = ({count, rank}) => el("td", num(count) + " · #" + rank);
+    $("shared-rows").replaceChildren(
+      ...pairs.slice(0, +$("limit").value).map(({name, cat, dog}) => {
+        const b = button(title(name), () => choose(name), "printable");
+        b.setAttribute("aria-pressed", String(selected.includes(name)));
+        const heading = box("th", "", b);
+        heading.scope = "row";
+        return box("tr", "", heading, cell(cat), cell(dog));
+      }),
+    );
+  }
   let series = [];
   function draw() {
     const selected = namesOf([$("name").value, $("other").value]),
@@ -133,12 +168,12 @@ async function main() {
           () => {
             $("year").value = year;
             draw();
-            if (matchMedia("(max-width:740px)").matches)
-              $("year").scrollIntoView();
+            if (matchMedia("(max-width:740px)").matches) showYear();
             else $("chart").children[i].focus({ preventScroll: true });
           },
           "year printable",
         );
+        b.classList.toggle("duo", selected.length > 1);
         b.setAttribute("aria-pressed", String(year === $("year").value));
         b.append(el("b", year));
         const tracks = el("span", null, "tracks");
@@ -151,7 +186,8 @@ async function main() {
                   ? "#" + r.rank + " · " + num(r.count)
                   : num(r.count) + " · #" + r.rank;
           const text = el("span", label);
-          text.prepend(el("span", title(s.name) + " " + s.animal + "s ", "sr"));
+          if (selected.length === 1)
+            text.prepend(el("span", title(s.name) + " ", "sr"));
           tracks.append(
             box(
               "span",
@@ -159,7 +195,7 @@ async function main() {
               el(
                 "span",
                 selected.length > 1
-                  ? title(s.name)
+                  ? title(s.name) + " · " + s.animal + "s"
                   : s.animal === "cat"
                     ? "Cats"
                     : "Dogs",
@@ -176,6 +212,7 @@ async function main() {
     );
     const year = $("year").value;
     compareBirths(selected, year);
+    renderShared(year, selected);
     $("edition").textContent =
       year +
       " · " +
@@ -205,10 +242,7 @@ async function main() {
         ...g.rows.slice(0, +$("limit").value).map(([name, c, r]) => {
           const b = button(
             "",
-            () => {
-              pick(name);
-              $("name").focus();
-            },
+            () => choose(name),
             "entry printable",
           );
           b.setAttribute("aria-pressed", String(selected.includes(name)));
@@ -244,17 +278,23 @@ async function main() {
         ]),
       ),
     ]);
-  $("name").oninput =
+  $("together").onclick = () => {
+    together = !together;
+    draw();
+  };
+  $("order").onchange =
+    $("name").oninput =
     $("other").oninput =
     $("mode").onchange =
     $("year").onchange =
     $("limit").onchange =
       draw;
   draw();
-  ready(() =>
-    Object.fromEntries(
+  ready(() => ({
+    ...Object.fromEntries(
       ["name", "other", "mode", "year", "limit"].map((k) => [k, $(k).value]),
     ),
-  );
+    ...(together ? {lists: "both", order: $("order").value} : {}),
+  }));
 }
 main().catch(fail);
