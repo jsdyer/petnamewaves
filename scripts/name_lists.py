@@ -137,7 +137,10 @@ def publish(stage, tool):
         page = f"""<!doctype html>
 <html lang="en-CA" data-theme="custom"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · Pet Name Waves</title><meta name="description" content="{escape(lead)}">
+<title>{title} · CoolCode</title><meta name="description" content="{escape(lead)}">
+<meta name="referrer" content="no-referrer"><meta property="og:type" content="website"><meta property="og:site_name" content="CoolCode">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{escape(lead)}">
+<meta property="og:url" content="https://coolcode.ca{tool['url']}lists/{slug}/">
 <link rel="canonical" href="https://coolcode.ca{tool['url']}lists/{slug}/">
 <link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../common.css"><link rel="stylesheet" href="../../style.css">
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
