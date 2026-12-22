@@ -330,3 +330,38 @@ h1 {
 }
 #baby-names p { margin: .3rem 0 0 }
 #baby-names a { display:inline-block; padding:.35rem .65rem .35rem 0; font-weight:600 }
+
+.name-guides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem,100%),1fr));
+  gap: .75rem;
+  margin: 2rem 0;
+}
+.name-guides a, .name-guide .trace {
+  display: inline-block;
+  padding: .8rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--rad);
+  background: #f1e5ff;
+  font-weight: 750;
+}
+.name-guides a:nth-child(even) { background: #ffdbb0; }
+.name-guide .trace { color: white; background: var(--ink); }
+main.name-guide { max-width: 54rem; }
+.name-guide h1 { font-size: clamp(2rem,5vw,3.55rem); }
+.name-guide .finding { font-size: 1.24rem; font-weight: 720; }
+.name-guide table { font-variant-numeric: tabular-nums; background: var(--paper); }
+.name-guide caption { font-weight: 750; text-align: left; padding: .8rem 0; }
+.name-guide th, .name-guide td { text-align: right; }
+.name-guide th:first-child { text-align: left; }
+.name-guide th[scope=row] a { display: block; padding: .18rem 0; }
+.name-guide tbody tr:nth-child(even) { background: #fbf0ff; }
+.name-guide tbody tr:hover, .name-guide tbody tr:focus-within { background: #ffdfac; }
+.name-guide thead th { position: sticky; top: 0; color: white; background: var(--ink); }
+.name-guide strong { font-weight: 900; }
+@media (max-width: 480px) {
+  .name-guide th,.name-guide td { font-size: .78rem; padding: .55rem .18rem; }
+  .name-guide th:first-child { max-width: 5rem; overflow-wrap: anywhere; }
+  .name-guide .portraits { display: none; }
+  .name-guide .intro { display: block; }
+}

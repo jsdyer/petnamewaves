@@ -7,6 +7,7 @@ Look up a pet name in Toronto’s licence records. See when it peaked, compare c
 <!-- coolcode:guide -->
 Try Luna beside Charlie and select a year to see Toronto’s favourite cat and dog names. Earlier rankings include ties. A blank means the spelling is absent from the displayed list. The current year can change.
 Choose 2020 and follow Luna into Canada’s baby name history. A link shows the year and birth series it opens. If that year has no published count, the latest available year is labelled.
+Browse the 2025 top 25 for each species, check shared spellings or see when Luna passed Charlie. Select a name or year in a table to open the matching chart.
 <!-- /coolcode:guide -->
 
 Choose **Max vs Luna** to compare the two histories. **Year lists** jumps to a particular year. **See shared names** matches spellings across the two full lists for that year before applying the display limit. Sort by either species and select a name to see its history. Each rank belongs to its original list. Copying a link preserves this view and sort order. The CSV still exports the selected names across years.
