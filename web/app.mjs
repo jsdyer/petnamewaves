@@ -1,3 +1,4 @@
+import { mountTags } from "./tags.mjs";
 import {
   $,
   el,
@@ -290,7 +291,21 @@ async function main() {
     $("limit").onchange =
       draw;
   draw();
+  let tagState = () => ({});
+  mountTags((name, year) => {
+    $("other").value = "";
+    $("year").value = year;
+    $("mode").value = "rank";
+    pick(name);
+    $("heading").tabIndex = -1;
+    $("heading").focus({preventScroll:true});
+    $("heading").scrollIntoView({block:"start"});
+  }).then(state => {if (state) tagState = state;}).catch(() => {
+    // The monthly explorer still works without the fixed comparison.
+    $("tags").hidden = true;
+  });
   ready(() => ({
+    ...tagState(),
     ...Object.fromEntries(
       ["name", "other", "mode", "year", "limit"].map((k) => [k, $(k).value]),
     ),

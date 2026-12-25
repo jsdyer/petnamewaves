@@ -51,3 +51,26 @@ test("common names keep each original rank, including ties and gaps", () => {
   assert.deepEqual(sharedNames(cats, dogs, "dog").map(({name}) => name), ["KIKI", "BO", "MAX"]);
   assert.deepEqual(sharedNames(cats, []), []);
 });
+
+import { equalCounts } from "../web/tag-pairs.mjs";
+test("the saved December edition preserves same-count positions and names alongside them", () => {
+  const {lists} = read("tags-20261207");
+  const pairs = equalCounts(lists);
+  assert.deepEqual(pairs.map(p => [p.id,p.count,p.cat.position,p.dog.position]), [
+    ["2026.SIMBA",98,3,64], ["2026.PRINCESS",41,36,180], ["2015.GEORGE",71,38,113],
+  ]);
+  assert.equal(pairs[0].dog.higher,62);
+  assert.deepEqual(pairs[0].dog.tied,["BENJI"]);
+  assert.equal(pairs[1].dog.tied.length,6);
+  assert.equal(pairs[2].dog.higher,112);
+  assert.equal(pairs[2].dog.tied.length,4);
+});
+test("new lists match by exact name, year and count, independently of row order", () => {
+  const cats = {rows:[["PEACH",31,2],["BEAN",35,1],["PUFF",30,3]]};
+  const dogs = {rows:[["PEACH",32,8],["BEAN",35,7]]};
+  assert.deepEqual(equalCounts({"2027-cat":cats,"2028-dog":dogs}),[]);
+  const [pair] = equalCounts({"2027-cat":cats,"2027-dog":dogs});
+  assert.equal(pair.id,"2027.BEAN");
+  assert.equal(pair.dog.position,7);
+  assert.equal(equalCounts({"2027-cat":cats,"2027-dog":dogs}).length,1);
+});

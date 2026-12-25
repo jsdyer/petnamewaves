@@ -4,19 +4,41 @@
 <meta name="description" content="{{DESCRIPTION}}"><meta name="referrer" content="no-referrer">
 <title>Toronto dog and cat names by year | Pet Name Waves · CoolCode</title>
 <link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./common.css"><link rel="stylesheet" href="./style.css">
-<script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}
+<script type="module" src="./app.mjs?v=tags-1"></script>{{VISIT_COUNTER}}
 </head><body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to content</a>
 <header><a href="https://coolcode.ca/"><img src="./mark.svg" width="33" height="33" alt="">CoolCode.ca</a><nav><a href="#sources">Sources &amp; method</a> &nbsp; <a href="{{SOURCE_URL}}">GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10 10 2M3 2h7v7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a></nav></header>
 <main id="main"><div class="intro">
 <div class="copy"><div class="kicker">Toronto pet licences</div>
 <h1>{{TITLE}}</h1>
-<p>More cats or dogs named Luna? Compare Toronto’s favourites by year.</p>
+<p>Compare Toronto’s favourite pet names. What happens when the cats and dogs tie?</p>
 {{COMMITMENTS}}</div>
 <img class="portraits" src="./companions.svg" width="480" height="254" alt="">
 </div>
 <p id="loading" role="status">Loading the collection…</p><noscript>Enable JavaScript for the interactive controls. The sources and worked example are below.</noscript>
-<div id="work" hidden><div class="controls"><label>Pet name<input id="name" type="search" list="names" maxlength="70" autocomplete="off"></label><label>Compare (optional)<input id="other" type="search" list="names" maxlength="70" autocomplete="off" placeholder="Try Charlie"></label><datalist id="names"></datalist><button id="surprise">Surprise me</button></div>
+<div id="work" hidden>
+<section id="tags" hidden aria-labelledby="tag-question">
+  <div class="tag-play">
+    <div class="kicker" id="tag-year"></div>
+    <h2 id="tag-question"></h2>
+    <div class="row" id="tag-choices" aria-label="Matching counts" role="group"></div>
+    <div class="row tag-buttons">
+      <button class="primary" id="tag-flip" aria-controls="tag-pair tag-notes">Flip the tags</button>
+      <button id="tag-follow"></button>
+    </div>
+  </div>
+  <div id="tag-pair"></div>
+  <div id="tag-notes" aria-live="polite"></div>
+  <div class="row tag-footer">
+    <details>
+      <summary>Check the two lists</summary>
+      <p class="sub" id="tag-method"></p>
+      <div class="row" id="tag-links"></div>
+    </details>
+    <a id="tag-link">Link to these tags</a>
+  </div>
+</section>
+<div class="controls"><label>Pet name<input id="name" type="search" list="names" maxlength="70" autocomplete="off"></label><label>Compare (optional)<input id="other" type="search" list="names" maxlength="70" autocomplete="off" placeholder="Try Charlie"></label><datalist id="names"></datalist><button id="surprise">Surprise me</button></div>
 <div class="row" id="suggestions"></div>
 <p class="sub" id="lookups">For listed names we also check CoolCode’s Canadian baby name files. Your search text stays in this tab.</p>
 <div class="split gap"><section class="panel"><div class="row"><h2 class="grow" id="heading"></h2><label>Show<select id="mode"><option value="count">Licence counts</option><option value="rank">Name ranks</option></select></label></div>

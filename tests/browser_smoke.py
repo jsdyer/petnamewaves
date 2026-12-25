@@ -13,6 +13,19 @@ def exercise(page,url):
     page.locator('#work').wait_for(timeout=45000)
     assert page.title() and page.locator('link[rel=canonical]').count()==1
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.locator('#tags').wait_for()
+    assert page.locator('#tag-pair strong').all_text_contents()==['98','98']
+    page.click('#tag-flip')
+    assert page.locator('#tag-pair strong').all_text_contents()==['#3','#64']
+    assert 'Benji also had 98' in page.inner_text('#tag-notes')
+    page.locator('#tag-choices button').nth(1).click()
+    assert page.locator('#tag-pair strong').all_text_contents()==['41','41']
+    page.locator('#tag-choices button').last.click()
+    page.click('#tag-flip')
+    assert page.locator('#tag-pair strong').all_text_contents()==['#38','#113']
+    assert 'GEORGE' in page.locator('#tag-link').get_attribute('href')
+    page.click('#tag-follow')
+    assert page.input_value('#year')=='2015' and page.input_value('#name')=='George'
     page.fill('#name','Max')
     page.fill('#other','Luna')
     page.select_option('#mode','rank')
@@ -34,6 +47,9 @@ def exercise(page,url):
     page.locator('#work').wait_for(timeout=45000)
     assert page.inner_text("#heading")==before
     assert page.is_visible("#matching") and page.input_value("#order")=="dog"
+    page.locator('#tags').wait_for()
+    assert page.locator('#tag-pair strong').all_text_contents()==['#38','#113']
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     assert not errors,errors
 if __name__=='__main__':
     live=os.environ.get('LIVE_URL')
