@@ -3,20 +3,87 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{DESCRIPTION}}"><meta name="referrer" content="no-referrer">
 <title>Toronto dog and cat names by year | Pet Name Waves · CoolCode</title>
-<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./common.css"><link rel="stylesheet" href="./style.css">
-<script type="module" src="./app.mjs?v=tags-1"></script>{{VISIT_COUNTER}}
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./common.css"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./pet-game.css">
+<script type="module" src="./app.mjs?v=pets-2"></script>{{VISIT_COUNTER}}
 </head><body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to content</a>
 <header><a href="https://coolcode.ca/"><img src="./mark.svg" width="33" height="33" alt="">CoolCode.ca</a><nav><a href="#sources">Sources &amp; method</a> &nbsp; <a href="{{SOURCE_URL}}">GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10 10 2M3 2h7v7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a></nav></header>
 <main id="main"><div class="intro">
 <div class="copy"><div class="kicker">Toronto pet licences</div>
 <h1>{{TITLE}}</h1>
-<p>Compare Toronto’s favourite pet names. What happens when the cats and dogs tie?</p>
+<p>Guess which names rank higher for cats or dogs. Explore Toronto’s favourites by year.</p>
 {{COMMITMENTS}}</div>
-<img class="portraits" src="./companions.svg" width="480" height="254" alt="">
+
 </div>
 <p id="loading" role="status">Loading the collection…</p><noscript>Enable JavaScript for the interactive controls. The sources and worked example are below.</noscript>
 <div id="work" hidden>
+<nav id="pet-nav" hidden aria-label="Pet Name Waves">
+  <button id="play-names">Cat, dog or tie?</button>
+  <button id="go-list">Find a name</button>
+  <button id="go-tags" hidden>Flip the tags</button>
+</nav>
+<section id="pet-game" hidden aria-label="Cat, dog or tie?">
+  <div class="pet-scene">
+    <strong id="pet-badge"></strong>
+    <div class="pet-track">
+      <div class="podium" id="pet-cat">
+        <svg viewBox="-3 13 239 235" fill="none" stroke="#351e45" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="./companions.svg?v=2#kitten"/></svg>
+        <span>Cats</span><strong></strong><small></small>
+      </div>
+      <div class="podium" id="pet-dog">
+        <svg viewBox="207 13 239 235" fill="none" stroke="#351e45" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="./companions.svg?v=2#puppy"/></svg>
+        <span>Dogs</span><strong></strong><small></small>
+      </div>
+    </div>
+    <div id="pet-key"></div>
+  </div>
+  <div class="pet-panel">
+    <div id="pet-options">
+      <label>Year<select id="pet-year"></select></label>
+      <label>Shared name<select id="pet-name"></select></label>
+    </div>
+    <p id="pet-error" role="status" hidden></p>
+    <div id="pet-turn">
+      <h2 id="pet-question" tabindex="-1"></h2>
+      <p id="pet-hint">Pick the list where the name is closer to #1.</p>
+      <div class="pet-buttons">
+        <button id="pet-cats">Cats</button>
+        <button id="pet-dogs">Dogs</button>
+        <button id="pet-tie">A tie</button>
+      </div>
+    </div>
+    <div id="pet-reveal" hidden>
+      <div id="pet-result" tabindex="-1" role="status">
+        <h2 id="pet-verdict"></h2>
+        <p id="pet-why"></p>
+      </div>
+      <div class="pet-buttons">
+        <button class="primary" id="pet-next">Next name →</button>
+        <button id="pet-toggle" aria-controls="pet-key pet-cat pet-dog">See counts</button>
+      </div>
+      <div class="pet-links">
+        <button id="pet-other"></button>
+        <button id="pet-history"></button>
+        <button id="pet-retry">Try again</button>
+      </div>
+    </div>
+    <div class="pet-links small-row">
+      <button id="pet-random">Shuffle</button>
+      <button id="pet-copy">Copy link</button>
+      <span id="pet-score"></span>
+    </div>
+    <p hidden id="pet-copied" role="status"></p>
+  </div>
+  <div class="pet-foot">
+    <a href="https://open.toronto.ca/dataset/licensed-dog-and-cat-names/">Toronto Animal Services</a>
+    <span id="pet-edition"></span>
+    <details id="pet-details">
+      <summary>Check the lists</summary>
+      <p id="pet-method"></p>
+      <div id="pet-files"></div>
+    </details>
+  </div>
+</section>
 <section id="tags" hidden aria-labelledby="tag-question">
   <div class="tag-play">
     <div class="kicker" id="tag-year"></div>
@@ -38,8 +105,8 @@
     <a id="tag-link">Link to these tags</a>
   </div>
 </section>
-<div class="controls"><label>Pet name<input id="name" type="search" list="names" maxlength="70" autocomplete="off"></label><label>Compare (optional)<input id="other" type="search" list="names" maxlength="70" autocomplete="off" placeholder="Try Charlie"></label><datalist id="names"></datalist><button id="surprise">Surprise me</button></div>
-<div class="row" id="suggestions"></div>
+<div class="controls" id="find-pet"><label>Pet name<input id="name" type="search" list="names" maxlength="70" autocomplete="off"></label><label>Compare (optional)<input id="other" type="search" list="names" maxlength="70" autocomplete="off" placeholder="Try Charlie"></label><datalist id="names"></datalist><button id="surprise">Surprise me</button></div>
+<div class="row" id="suggestions"></div><button hidden id="pet-from-list"></button>
 <p class="sub" id="lookups">For listed names we also check CoolCode’s Canadian baby name files. Your search text stays in this tab.</p>
 <div class="split gap"><section class="panel"><div class="row"><h2 class="grow" id="heading"></h2><label>Show<select id="mode"><option value="count">Licence counts</option><option value="rank">Name ranks</option></select></label></div>
 <div id="peaks" aria-live="polite"></div><div class="row legend"><b class="cat">● Cats</b><b class="dog">● Dogs</b></div><p id="scale" class="sub"></p>

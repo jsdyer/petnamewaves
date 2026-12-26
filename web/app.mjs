@@ -1,3 +1,4 @@
+import { mountGame } from "./pet-game.mjs";
 import { mountTags } from "./tags.mjs";
 import {
   $,
@@ -107,6 +108,9 @@ async function main() {
   function renderShared(year, selected) {
     const cats = data[year + "-cat"], dogs = data[year + "-dog"];
     const pairs = sharedNames(cats.rows, dogs.rows, $("order").value);
+    const match = pairs.find(p => p.name===selected[0]);
+    $("pet-from-list").hidden = !match;
+    if(match) $("pet-from-list").textContent="Quiz "+title(match.name)+" in "+year;
     $("overlap-note").textContent = num(pairs.length) + " names on both " + year + " lists";
     $("together").textContent = together ? "See separate lists" : "See shared names";
     $("together").setAttribute("aria-pressed", String(together));
@@ -292,7 +296,7 @@ async function main() {
       draw;
   draw();
   let tagState = () => ({});
-  mountTags((name, year) => {
+  function follow(name, year) {
     $("other").value = "";
     $("year").value = year;
     $("mode").value = "rank";
@@ -300,9 +304,21 @@ async function main() {
     $("heading").tabIndex = -1;
     $("heading").focus({preventScroll:true});
     $("heading").scrollIntoView({block:"start"});
-  }).then(state => {if (state) tagState = state;}).catch(() => {
+  }
+  mountGame(data,cfg,status,follow);
+  function jumpToExplorer() {
+    if (params.has("name") && !params.has("pet")) $("find-pet").scrollIntoView({block:"start"});
+  }
+  mountTags(follow).then(state => {
+    if (state) {
+      tagState = state;
+      $("go-tags").hidden=false;
+      jumpToExplorer();
+    }
+  }).catch(() => {
     // The monthly explorer still works without the fixed comparison.
     $("tags").hidden = true;
+    jumpToExplorer();
   });
   ready(() => ({
     ...tagState(),

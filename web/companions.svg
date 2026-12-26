@@ -18,6 +18,7 @@
   <use href="#shine" x="439" y="145"/>
   <use href="#shine" x="161" y="52" transform="translate(38 9) scale(.8)"/>
   <path d="M209 56C195 40 176 55 190 72L216 88Q240 50 221 47Q211 46 209 56Z" fill="#f76775" transform="rotate(14 210 62)" stroke-width="3.6"/>
+  <g id="kitten">
   <!-- Curled tail and striped coat -->
   <path d="M78 202C37 204 25 175 31 149C37 129 11 128 8 150C0 202 29 224 76 222" fill="#9f8bd0"/>
   <path d="M11 181l19-5m-10 24l17-14" stroke="#7154a1" stroke-width="7"/>
@@ -37,6 +38,10 @@
     <path d="M126 155Q135 153 143 155L135 163Z" fill="#ff8f94" stroke-width="3"/>
     <path d="M135 165Q131 180 118 171M135 165Q140 180 151 171M72 161L37 151M73 169L36 175M193 161L228 150M194 168L227 172" stroke-width="3.4"/>
   </g>
+  <use href="#paw" transform="translate(94 224) scale(.82)"/>
+  <use href="#paw" transform="translate(175 224) scale(.82)"/>
+  </g>
+  <g id="puppy">
   <!-- The pup -->
   <path d="M241 223Q254 161 299 149L350 143Q397 152 409 224" fill="#f59e44"/>
   <path d="M282 225Q302 200 304 177L354 176Q353 201 376 225" fill="#fff9ea" stroke="none"/>
@@ -57,9 +62,8 @@
     <path d="M304 121C307 115 333 115 336 122C338 128 329 138 320 138C310 138 301 127 304 121Z" fill="#311c40" stroke-width="2"/>
     <path d="M311 123l7-1" stroke="#fff6ec" stroke-width="3"/>
   </g>
-  <path d="M7 225H472" stroke-width="5"/>
-  <use href="#paw" transform="translate(94 224) scale(.82)"/>
-  <use href="#paw" transform="translate(175 224) scale(.82)"/>
   <use href="#paw" transform="translate(265 224)"/>
   <use href="#paw" transform="translate(383 224)"/>
+  </g>
+  <path d="M7 225H472" stroke-width="5"/>
 </svg>

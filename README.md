@@ -2,13 +2,21 @@
 
 [Open Pet Name Waves](https://coolcode.ca/petnamewaves/) · By Jeffrey Dyer
 
-Look up a pet name in Toronto’s licence records. See when it peaked, compare cats with dogs and explore the favourites each year.
+Play a name game with Toronto’s pet licences, then follow your favourite names through both annual lists.
 
 <!-- coolcode:guide -->
-The December 2026 snapshot has 98 Toronto cat licences and 98 dog licences for Simba. Flip both tags, then find the dog name tied with Simba. Try Princess and George, or follow a name through the yearly lists. Earlier rankings include ties. A blank means the spelling is absent from the displayed list. The current year can change.
-Choose 2020 and follow Luna into Canada’s baby name history. A link shows the year and birth series it opens. If that year has no published count, the latest available year is labelled.
-Browse the 2025 top 25 for each species, check shared spellings or see when Luna passed Charlie. Select a name or year in a table to open the matching chart.
+Guess which Toronto list ranks Mango higher. Flip between licence counts and positions, then try Sunny in 2021 and 2022. Pick any name on both lists or follow a pet name through the years. Missing names have unknown counts and the current year can change. Flip the saved tags to compare equal counts for Simba, Princess and George. For Luna, choose 2020 to see the Canadian baby name links.
 <!-- /coolcode:guide -->
+
+## Cat, dog or tie?
+
+[Guess Mango in 2025](https://coolcode.ca/petnamewaves/#pet=MANGO&year=2025&view=play) or [see the result](https://coolcode.ca/petnamewaves/#pet=MANGO&year=2025&view=answer). Toronto listed 24 cats named Mango in 84th place and 37 dogs in 200th. All 120 names shared by the two 2025 lists had more dog licences. Of those names, 43 ranked higher for cats, 74 for dogs and three tied. Recheck these results in the [shared spellings table](https://coolcode.ca/petnamewaves/lists/shared-cat-dog-names/) or open **Check the lists** for the city files and saved inputs.
+
+Play any spelling on both lists from the same year. A lower rank number wins. The name tags show the raw counts before a guess. On reveal, compare positions on a common scale running from first place to the largest displayed rank. **See counts** changes the scale to zero through the higher count. The animals sit on blocks above the labels. Select a different year or try Sunny’s reversal from [2021](https://coolcode.ca/petnamewaves/#pet=SUNNY&year=2021&view=play) to [2022](https://coolcode.ca/petnamewaves/#pet=SUNNY&year=2022&view=play).
+
+**Next name** starts with the featured examples, then draws from the remaining name and year combinations. **Shuffle** skips straight to a random one. Only first attempts count. Replays and answers opened directly are unscored. Scores live in the tab until reload. A game link shares just the name, year and question or answer view. A missing pair opens a new question with a notice. The chart has its own share button.
+
+## Name explorer
 
 Choose **Max vs Luna** to compare the two histories. **Year lists** jumps to a particular year. **See shared names** matches spellings across the two full lists for that year before applying the display limit. Sort by either species and select a name to see its history. Each rank belongs to its original list. Copying a link preserves this view and sort order. The CSV still exports the selected names across years.
 
@@ -30,7 +38,7 @@ The monthly workflow checks the current CSV at 12:37 UTC on day six. Manual disp
 
 ## Expand or customize
 
-Change the example and suggestions in web/data/settings.json. For a new source, adjust dataset and verify its schema in scripts/refresh.py. Run python3 scripts/refresh.py for current data. To rebuild older sheets after changing historicalLimit or exclude, install xlrd 2.0.2 and run python3 scripts/refresh.py --history. Review changes in both data files. Adjust public methodology when changing exclusions or the historical cutoff. Manual dispatch is available under Actions → Browser tool → Run workflow. The watchdog GitHub App needs repository access if installed for selected repositories only.
+Change the example, suggestions and ordered featured pairs in web/data/settings.json. Add a pair such as [2025,"Bella"] to featured and confirm that spelling is present on both annual lists. The game derives playable names from web/data/names.json at load time and skips missing examples. Check the opening example, year changes and score after an import. Keep the existing snapshots for Flip the tags. For a new source, adjust dataset and verify its schema in scripts/refresh.py. Run python3 scripts/refresh.py for current data. To rebuild older sheets after changing historicalLimit or exclude, install xlrd 2.0.2 and run python3 scripts/refresh.py --history. Review changes in both data files. Adjust public methodology when changing exclusions or the historical cutoff. Manual dispatch is available under Actions → Browser tool → Run workflow. The watchdog GitHub App needs repository access if installed for selected repositories only.
 
 ## Build, test and publish
 

@@ -1,7 +1,7 @@
 {
   "id": "petnamewaves",
   "title": "Pet Name Waves",
-  "description": "Look up a pet name in Toronto’s licence records. See when it peaked, compare cats with dogs and explore the favourites each year.",
+  "description": "Cat, dog or tie? Guess which Toronto list ranks a pet name higher. Watch the animals switch places, compare licence counts and follow names through the years.",
   "category": "explorers",
   "tags": [
     "Toronto",
@@ -11,7 +11,12 @@
     "names",
     "licences",
     "rankings",
-    "Ontario"
+    "Ontario",
+    "pet name game",
+    "Mango",
+    "pet names by year",
+    "cat names",
+    "dog names"
   ],
   "icon": "chart-no-axes-combined",
   "url": "/petnamewaves/",

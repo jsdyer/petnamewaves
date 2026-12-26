@@ -13,6 +13,62 @@ def exercise(page,url):
     page.locator('#work').wait_for(timeout=45000)
     assert page.title() and page.locator('link[rel=canonical]').count()==1
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.locator('#pet-cats').wait_for()
+    assert page.input_value('#pet-name')=='MANGO'
+    assert page.input_value('#pet-year')=='2025'
+    assert page.locator('#pet-name option').count()==120
+    assert page.is_hidden('#pet-result')
+    assert '37 licences' in page.inner_text('#pet-dog')
+    page.wait_for_function("""() => {
+      const art = [...document.querySelectorAll('.podium use')];
+      return art.length===2 && art.every(n => n.getBBox().width>100);
+    }""")
+    page.press('#pet-cats','Enter')
+    assert page.url.endswith('#pet=MANGO&year=2025&view=answer')
+    assert all(s in page.inner_text('#pet-result') for s in ('Correct!', '#84', '#200','120 shared names','43'))
+    assert page.inner_text('#pet-score')=='Score 1/1'
+    page.click('#pet-toggle')
+    assert page.inner_text('#pet-cat strong')=='24 licences'
+    assert '0 to 37' in page.inner_text('#pet-key')
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.click('#pet-retry')
+    page.click('#pet-dogs')
+    assert 'You chose dogs' in page.inner_text('#pet-verdict')
+    assert page.inner_text('#pet-score')=='Score 1/1'
+    page.click('#pet-next')
+    page.click('#pet-dogs')
+    page.click('#pet-next')
+    page.click('#pet-tie')
+    assert page.inner_text('#pet-score')=='Score 3/3'
+    page.click('#pet-next')
+    assert 'Sunny' in page.inner_text('#pet-question')
+    assert page.input_value('#pet-year')=='2021'
+    page.click('#pet-cats')
+    page.select_option('#pet-year','2022')
+    assert page.is_hidden('#pet-result')
+    page.click('#pet-dogs')
+    assert page.inner_text('#pet-score')=='Score 5/5'
+    page.click('#pet-history')
+    assert page.input_value('#name')=='Sunny' and page.input_value('#year')=='2022'
+    page.click('#pet-from-list')
+    assert page.url.endswith('#pet=SUNNY&year=2022&view=play')
+    page.select_option('#pet-name','LUNA')
+    page.select_option('#pet-year','2012')
+    assert page.input_value('#pet-name')=='LUNA'
+    page.click('#pet-details summary')
+    assert page.locator('#pet-files a').count()==3
+    page.goto(url+'#pet=MANGO&year=2012&view=answer')
+    page.wait_for_selector('#pet-error')
+    assert page.is_hidden('#pet-result')
+    page.goto(url+'#pet=MANGO&year=2025&view=answer')
+    page.wait_for_selector('#pet-result')
+    assert '#200' in page.inner_text('#pet-result')
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_selector('#pet-reveal')
+    assert '#84' in page.inner_text('#pet-result') and 'Score' not in page.inner_text('#pet-score')
+    page.click('#pet-random')
+    assert page.is_hidden('#pet-reveal')
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     page.locator('#tags').wait_for()
     assert page.locator('#tag-pair strong').all_text_contents()==['98','98']
     page.click('#tag-flip')
@@ -50,6 +106,7 @@ def exercise(page,url):
     page.locator('#tags').wait_for()
     assert page.locator('#tag-pair strong').all_text_contents()==['#38','#113']
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert page.is_hidden('#pet-game')
     assert not errors,errors
 if __name__=='__main__':
     live=os.environ.get('LIVE_URL')
